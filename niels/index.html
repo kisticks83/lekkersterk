@@ -261,7 +261,7 @@ function vShop(){
     return its?`<div class="shopcat"><h4>${E(c.cat)}</h4><ul class="ing">${its}</ul></div>`:""; }).join("");
   return `<div class="top"><div class="k">Boodschappenlijst</div><h1>Week ${w}</h1><div class="sub">${dn} van ${tot} in je mandje</div></div>
   <div class="wrap">${weekChips(w,"sweek")}
-   <div class="muted" style="margin:0 4px 8px">Eén lijst voor het hele huishouden: het avondeten en het ontbijt, de lunches en de tussendoortjes van jullie allebei. Dezelfde lijst staat in de app van ${E(D.cfg.partner)}, maar jullie vinkjes zijn los van elkaar.</div>
+   <div class="muted" style="margin:0 4px 8px">Eén lijst voor het hele huishouden: het avondeten en het ontbijt, de lunches (ook de kantoorlunches) en de tussendoortjes van jullie allebei, inclusief de extra's van Niels. Dezelfde lijst staat in de app van ${E(D.cfg.partner)}, maar jullie vinkjes zijn los van elkaar.</div>
    <div class="progress"><div style="width:${tot?dn/tot*100:0}%"></div></div>
    <div class="row" style="justify-content:space-between;margin:8px 2px 10px"><label class="toggle" style="margin:0"><input type="checkbox" id="hide" ${state.hideDone?"checked":""}> Verberg afgevinkt</label><button class="btn ghost" style="margin:0" data-clear="${k}">Leegmaken</button></div>
    ${cats}${sh.over.length?`<div class="card" style="background:#E2F7EC;font-size:14px"><b>♻️ Blijft deze week waarschijnlijk over</b><br>${sh.over.map(o=>E(o.naam+" ("+o.hoeveel+")")).join(", ")}. Gebruik het in een lunch of tussendoortje, of vries het in.</div>`:""}<div class="card" style="font-size:14px"><b>🏠 Zorg dat je in huis hebt</b><br>${D.pantry.map(E).join(", ")}</div></div>`;
